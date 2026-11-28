@@ -33,3 +33,7 @@ temp_frame
 probe.py
 *.zip
 *.mp4
+
+.vercel
+
+.vercel
