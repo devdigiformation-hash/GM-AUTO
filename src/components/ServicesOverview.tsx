@@ -17,7 +17,7 @@ const serviceIcons: Record<string, React.ReactNode> = {
 
 export const ServicesOverview: React.FC<ServicesOverviewProps> = ({ onOpenQuote, onSelectServiceModal }) => {
   return (
-    <section id="services" className="py-20 bg-[#0B0D11] border-t border-[#181E27]" aria-label="Services Index">
+    <section id="services" className="py-20 bg-[#0B0D11] border-t border-[#181E27] scroll-mt-20" aria-label="Services Index">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -47,7 +47,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({ onOpenQuote,
                 {/* Still preview thumbnail */}
                 <div className="relative aspect-video rounded-xl overflow-hidden mb-5 border border-[#283241]/70">
                   <img
-                    src={svc.firstFrame}
+                    src={svc.posterUrl}
                     alt={svc.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
@@ -109,7 +109,7 @@ export const ServicesOverview: React.FC<ServicesOverviewProps> = ({ onOpenQuote,
               {/* Thumbnail matching other service cards */}
               <div className="relative aspect-video rounded-xl overflow-hidden mb-5 border border-[#283241]/70 bg-black">
                 <img
-                  src="/sequences/video_01/frame_075.jpg"
+                  src="/images/workshop-advisory.webp"
                   alt="GM AUTO Master Diagnostic Bay"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"

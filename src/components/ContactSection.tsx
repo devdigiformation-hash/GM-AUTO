@@ -35,7 +35,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-[#0B0D11] border-t border-[#181E27]" aria-label="Contact and Workshop Location">
+    <section id="contact" className="py-20 bg-[#0B0D11] border-t border-[#181E27] scroll-mt-20" aria-label="Contact and Workshop Location">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

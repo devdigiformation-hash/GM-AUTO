@@ -1,4 +1,4 @@
-# GM AUTO — Cinematic Scroll-Driven Automotive Workshop Website
+# GM AUTO — Cinematic Automotive Workshop Website
 
 Official website for **GM AUTO**, a modern Pakistani automotive repair workshop specializing in mechanical overhauls, auto computer diagnostics, car AC systems, paintless dent repair (PDR), and showroom-quality vehicle spray painting.
 
@@ -6,14 +6,15 @@ Official website for **GM AUTO**, a modern Pakistani automotive repair workshop 
 
 ## 🚗 Features
 
-- **5 Cinematic Scroll-Scrubbed Image Sequences:** Monotonically mapped 1080p center-pinned canvas reels.
-  - **Hero Reel (15s / 75 frames):** Mechanical Repair & Suspension
-  - **Zigzag Reel 1 (10s / 50 frames):** Auto Electrical & Computer Diagnostics
-  - **Zigzag Reel 2 (10s / 50 frames):** Car AC Repair & Climate Systems
-  - **Zigzag Reel 3 (10s / 50 frames):** Denting & Bumper Repair
-  - **Zigzag Reel 4 (10s / 50 frames):** Car Painting & Body Finishing
+- **5 Visibility-Aware Automatic Cinematic Videos:** Browser-native 1080p H.264 MP4 videos triggered smoothly via `IntersectionObserver` with hysteresis, holding the final frame on completion and resetting cleanly on exit.
+  - **Hero Reel (14.92s / 24fps):** Mechanical Repair & Suspension
+  - **Zigzag Reel 1 (10.00s / 24fps):** Auto Electrical & Computer Diagnostics
+  - **Zigzag Reel 2 (10.00s / 24fps):** Car AC Repair & Climate Systems
+  - **Zigzag Reel 3 (10.00s / 24fps):** Denting & Bumper Repair
+  - **Zigzag Reel 4 (10.00s / 24fps):** Car Painting & Body Finishing
+- **Free Page Navigation:** Zero scroll pinning or scroll-jacking — scroll freely at any speed across all sections.
 - **Verified Communication:** Direct hotline `0324 4070500` & Official WhatsApp floating action button linking to `https://wa.me/923244070500`.
-- **Performance:** Hardware-accelerated canvas with progressive chunk preloading and DPR scaling.
+- **Performance:** Fast-start silent MP4 streams (`+faststart`), WebP poster frames, and metadata-only off-screen preloading.
 - **Tech Stack:** React 18, Vite, TypeScript, Tailwind CSS, Lucide Icons.
 
 ---

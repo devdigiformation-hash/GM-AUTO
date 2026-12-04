@@ -30,7 +30,7 @@ const steps = [
 
 export const TrustProcess: React.FC = () => {
   return (
-    <section id="process" className="py-20 bg-[#12161D] border-t border-[#181E27]" aria-label="Our Workshop Process">
+    <section id="process" className="py-20 bg-[#12161D] border-t border-[#181E27] scroll-mt-20" aria-label="Our Workshop Process">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-16">

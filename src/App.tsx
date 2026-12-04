@@ -35,10 +35,10 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <main>
-        {/* Full Viewport Scroll Hero (VIDEO_01) */}
+        {/* Full Viewport Autoplay Hero (VIDEO_01) */}
         <HeroSequence
-          frames={heroService.frames}
-          firstFrame={heroService.firstFrame}
+          videoUrl={heroService.videoUrl}
+          posterUrl={heroService.posterUrl}
           onOpenQuote={() => handleOpenQuote(heroService.title)}
         />
 

@@ -28,12 +28,10 @@ dist-ssr
 .env.*
 !.env.example
 
-# Temporary extraction files & raw archives
+# Temporary extraction files & raw root archives
 temp_frame
 probe.py
-*.zip
-*.mp4
-
-.vercel
+/*.zip
+/*.mp4
 
 .vercel

@@ -11,9 +11,9 @@ export interface ServiceItem {
   vehicleFocus: string;
   approvedDuration: number;
   actualDuration: number;
-  frameCount: number;
-  frames: string[];
-  firstFrame: string;
+  fps: number;
+  videoUrl: string;
+  posterUrl: string;
 }
 
 export interface SiteConfig {

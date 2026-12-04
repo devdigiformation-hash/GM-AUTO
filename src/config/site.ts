@@ -23,11 +23,6 @@ export const siteConfig: SiteConfig = {
   ],
 };
 
-// Generate frame array helper
-const generateFrames = (folder: string, count: number): string[] => {
-  return Array.from({ length: count }, (_, i) => `/sequences/${folder}/frame_${String(i + 1).padStart(3, '0')}.jpg`);
-};
-
 export const servicesData: ServiceItem[] = [
   {
     id: "mechanical",
@@ -46,10 +41,10 @@ export const servicesData: ServiceItem[] = [
     ],
     vehicleFocus: "Toyota Corolla, Honda City, Suzuki, and all domestic Japanese & local sedans/hatchbacks",
     approvedDuration: 15,
-    actualDuration: 14.93,
-    frameCount: 75,
-    frames: generateFrames("video_01", 75),
-    firstFrame: "/sequences/video_01/frame_001.jpg",
+    actualDuration: 14.92,
+    fps: 24,
+    videoUrl: "/videos/video_01.mp4",
+    posterUrl: "/images/video_01-poster.webp",
   },
   {
     id: "diagnostics",
@@ -69,9 +64,9 @@ export const servicesData: ServiceItem[] = [
     vehicleFocus: "Kia Stonic, Sportage, Hyundai, Honda, Toyota, BMW & Euro vehicle systems",
     approvedDuration: 10,
     actualDuration: 10.00,
-    frameCount: 50,
-    frames: generateFrames("video_02", 50),
-    firstFrame: "/sequences/video_02/frame_001.jpg",
+    fps: 24,
+    videoUrl: "/videos/video_02.mp4",
+    posterUrl: "/images/video_02-poster.webp",
   },
   {
     id: "ac-repair",
@@ -91,9 +86,9 @@ export const servicesData: ServiceItem[] = [
     vehicleFocus: "Mercedes-Benz, Suzuki Mehran, Alto, Cultus, Civic, Corolla & modern crossovers",
     approvedDuration: 10,
     actualDuration: 10.00,
-    frameCount: 50,
-    frames: generateFrames("video_03", 50),
-    firstFrame: "/sequences/video_03/frame_001.jpg",
+    fps: 24,
+    videoUrl: "/videos/video_03.mp4",
+    posterUrl: "/images/video_03-poster.webp",
   },
   {
     id: "denting",
@@ -113,9 +108,9 @@ export const servicesData: ServiceItem[] = [
     vehicleFocus: "Audi sedans, Kia Sportage, Toyota Fortuner, Yaris, Vezel & all passenger cars",
     approvedDuration: 10,
     actualDuration: 10.00,
-    frameCount: 50,
-    frames: generateFrames("video_04", 50),
-    firstFrame: "/sequences/video_04/frame_001.jpg",
+    fps: 24,
+    videoUrl: "/videos/video_04.mp4",
+    posterUrl: "/images/video_04-poster.webp",
   },
   {
     id: "painting",
@@ -135,8 +130,8 @@ export const servicesData: ServiceItem[] = [
     vehicleFocus: "Full car resprays, single panel touchups, bumper facias & metallic/pearl sedans",
     approvedDuration: 10,
     actualDuration: 10.00,
-    frameCount: 50,
-    frames: generateFrames("video_05", 50),
-    firstFrame: "/sequences/video_05/frame_001.jpg",
+    fps: 24,
+    videoUrl: "/videos/video_05.mp4",
+    posterUrl: "/images/video_05-poster.webp",
   },
 ];

@@ -23,7 +23,7 @@ export const ServiceModal: React.FC<ServiceModalProps> = ({ service, onClose, on
         {/* Header with image */}
         <div className="relative h-48 sm:h-56 w-full">
           <img
-            src={service.firstFrame}
+            src={service.posterUrl}
             alt={service.title}
             className="w-full h-full object-cover"
           />
