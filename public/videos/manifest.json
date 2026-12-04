@@ -11,7 +11,7 @@
     "sourceFrames": 358,
     "outputFrames": 358,
     "duration": 14.916667,
-    "sizeBytes": 7113257,
+    "sizeBytes": 4247101,
     "audioRemoved": true
   },
   "video_02": {
@@ -26,7 +26,7 @@
     "sourceFrames": 240,
     "outputFrames": 240,
     "duration": 10.0,
-    "sizeBytes": 5989097,
+    "sizeBytes": 2932692,
     "audioRemoved": true
   },
   "video_03": {
@@ -41,7 +41,7 @@
     "sourceFrames": 240,
     "outputFrames": 240,
     "duration": 10.0,
-    "sizeBytes": 5960860,
+    "sizeBytes": 2907364,
     "audioRemoved": true
   },
   "video_04": {
@@ -56,7 +56,7 @@
     "sourceFrames": 240,
     "outputFrames": 240,
     "duration": 10.0,
-    "sizeBytes": 5224069,
+    "sizeBytes": 2893884,
     "audioRemoved": true
   },
   "video_05": {
@@ -71,7 +71,7 @@
     "sourceFrames": 240,
     "outputFrames": 240,
     "duration": 10.0,
-    "sizeBytes": 5316727,
+    "sizeBytes": 2919971,
     "audioRemoved": true
   }
 }

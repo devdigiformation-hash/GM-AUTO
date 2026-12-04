@@ -23,6 +23,9 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
   const isActiveRef = useRef(false);
   const hasEndedRef = useRef(false);
   const [hasError, setHasError] = useState(false);
+  const [preloadMode, setPreloadMode] = useState<'none' | 'metadata' | 'auto'>(
+    priority ? 'auto' : 'none'
+  );
 
   useEffect(() => {
     const container = containerRef.current;
@@ -48,7 +51,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       const playPromise = el.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Graceful handling if browser temporarily defers autoplay
+          // Graceful fallback if browser temporarily defers autoplay
         });
       }
     };
@@ -64,20 +67,37 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       }
     };
 
-    const observer = new IntersectionObserver(
+    // Near-viewport prewarm: avoid downloading offscreen videos on initial load
+    let prewarmObserver: IntersectionObserver | null = null;
+    if (!priority) {
+      prewarmObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setPreloadMode((prev) => (prev === 'none' ? 'metadata' : prev));
+              prewarmObserver?.disconnect();
+            }
+          }
+        },
+        { rootMargin: '250px 0px', threshold: 0 }
+      );
+      prewarmObserver.observe(container);
+    }
+
+    // Visibility-aware playback with enter/exit hysteresis
+    const playbackObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const ratio = entry.intersectionRatio;
 
           if (!isActiveRef.current) {
-            // Enter only once threshold is cleanly met
             if (entry.isIntersecting && ratio >= ENTER_THRESHOLD) {
               isActiveRef.current = true;
               hasEndedRef.current = false;
+              setPreloadMode('auto');
               tryPlayFromStart();
             }
           } else {
-            // Hysteresis: stay active during minor scroll/viewport shifts; exit only when out of view
             if (!entry.isIntersecting || ratio <= EXIT_THRESHOLD) {
               isActiveRef.current = false;
               pauseAndReset();
@@ -90,15 +110,16 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       }
     );
 
-    observer.observe(container);
+    playbackObserver.observe(container);
 
     return () => {
-      observer.disconnect();
+      prewarmObserver?.disconnect();
+      playbackObserver.disconnect();
       if (videoRef.current) {
         videoRef.current.pause();
       }
     };
-  }, [src]);
+  }, [src, priority]);
 
   const handleEnded = () => {
     hasEndedRef.current = true;
@@ -125,7 +146,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
           autoPlay={priority}
           muted
           playsInline
-          preload={priority ? 'auto' : 'metadata'}
+          preload={preloadMode}
           poster={poster}
           onEnded={handleEnded}
           onError={handleError}

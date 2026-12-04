@@ -70,10 +70,10 @@ for item in VIDEOS:
         "-profile:v", "main",
         "-level:v", "4.1",
         "-pix_fmt", "yuv420p",
-        "-crf", "23",
-        "-maxrate", "4500k",
-        "-bufsize", "9000k",
-        "-preset", "medium",
+        "-crf", "25",
+        "-maxrate", "2200k",
+        "-bufsize", "4400k",
+        "-preset", "slow",
         "-g", "24",
         "-keyint_min", "24",
         "-sc_threshold", "0",
@@ -83,12 +83,13 @@ for item in VIDEOS:
     print(f"Encoding {vid_id}.mp4 from {os.path.basename(src_mp4)}...")
     subprocess.run(ff_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
-    # Extract crisp first-frame WebP poster
+    # Extract fast-loading 1280x720 WebP poster from first frame
     poster_cmd = [
         "ffmpeg", "-y", "-i", src_mp4,
+        "-vf", "scale=1280:720",
         "-frames:v", "1",
         "-c:v", "libwebp",
-        "-quality", "82",
+        "-quality", "78",
         dst_poster,
     ]
     subprocess.run(poster_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -98,9 +99,10 @@ for item in VIDEOS:
         advisory_poster = os.path.join(out_images_dir, "workshop-advisory.webp")
         adv_cmd = [
             "ffmpeg", "-y", "-sseof", "-0.2", "-i", src_mp4,
+            "-vf", "scale=1280:720",
             "-frames:v", "1",
             "-c:v", "libwebp",
-            "-quality", "82",
+            "-quality", "78",
             advisory_poster,
         ]
         subprocess.run(adv_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
