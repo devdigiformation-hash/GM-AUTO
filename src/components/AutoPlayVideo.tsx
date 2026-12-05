@@ -10,6 +10,7 @@ interface AutoPlayVideoProps {
 
 const ENTER_THRESHOLD = 0.2;
 const EXIT_THRESHOLD = 0.02;
+const HEADER_ROOT_MARGIN = '-76px 0px 0px 0px';
 
 export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
   src,
@@ -23,9 +24,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
   const isActiveRef = useRef(false);
   const hasEndedRef = useRef(false);
   const [hasError, setHasError] = useState(false);
-  const [preloadMode, setPreloadMode] = useState<'none' | 'metadata' | 'auto'>(
-    priority ? 'auto' : 'none'
-  );
+  const [preloadMode, setPreloadMode] = useState<'none' | 'metadata' | 'auto'>('none');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -42,7 +41,10 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       if (!el) return;
 
       el.muted = true;
+      el.defaultMuted = true;
       el.playsInline = true;
+      el.preload = 'auto';
+      setPreloadMode('auto');
 
       if (el.readyState >= 1 && Math.abs(el.currentTime) > 0.05) {
         el.currentTime = 0;
@@ -51,7 +53,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       const playPromise = el.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Graceful fallback if browser temporarily defers autoplay
+          // Graceful fallback if browser temporarily defers or aborts autoplay
         });
       }
     };
@@ -65,26 +67,15 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       if (el.readyState >= 1 && el.currentTime !== 0) {
         el.currentTime = 0;
       }
+      // Abort unfinished off-screen streams so visible videos get full bandwidth
+      if (el.networkState === HTMLMediaElement.NETWORK_LOADING) {
+        el.preload = 'none';
+        setPreloadMode('none');
+        el.load();
+      }
     };
 
-    // Near-viewport prewarm: avoid downloading offscreen videos on initial load
-    let prewarmObserver: IntersectionObserver | null = null;
-    if (!priority) {
-      prewarmObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              setPreloadMode((prev) => (prev === 'none' ? 'metadata' : prev));
-              prewarmObserver?.disconnect();
-            }
-          }
-        },
-        { rootMargin: '250px 0px', threshold: 0 }
-      );
-      prewarmObserver.observe(container);
-    }
-
-    // Visibility-aware playback with enter/exit hysteresis
+    // Visibility-aware playback with header offset and enter/exit hysteresis
     const playbackObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -94,8 +85,9 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
             if (entry.isIntersecting && ratio >= ENTER_THRESHOLD) {
               isActiveRef.current = true;
               hasEndedRef.current = false;
-              setPreloadMode('auto');
               tryPlayFromStart();
+            } else if ((!entry.isIntersecting || ratio <= EXIT_THRESHOLD) && !video.paused) {
+              pauseAndReset();
             }
           } else {
             if (!entry.isIntersecting || ratio <= EXIT_THRESHOLD) {
@@ -106,6 +98,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
         }
       },
       {
+        rootMargin: HEADER_ROOT_MARGIN,
         threshold: [0, EXIT_THRESHOLD, ENTER_THRESHOLD, 0.5, 0.85],
       }
     );
@@ -113,8 +106,9 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
     playbackObserver.observe(container);
 
     return () => {
-      prewarmObserver?.disconnect();
       playbackObserver.disconnect();
+      isActiveRef.current = false;
+      hasEndedRef.current = false;
       if (videoRef.current) {
         videoRef.current.pause();
       }
@@ -143,7 +137,6 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
       ) : (
         <video
           ref={videoRef}
-          autoPlay={priority}
           muted
           playsInline
           preload={preloadMode}
@@ -153,7 +146,7 @@ export const AutoPlayVideo: React.FC<AutoPlayVideoProps> = ({
           aria-label={altText}
           className="w-full h-full object-cover block pointer-events-none"
         >
-          <source src={src} type="video/mp4" />
+          <source src={src} type="video/mp4" onError={handleError} />
         </video>
       )}
     </div>
